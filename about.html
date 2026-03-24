@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Magic Lamp Weddings</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            padding: 180px 0 80px;
+            background-color: var(--bg-secondary);
+            text-align: center;
+        }
+
+        .about-block {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            margin-bottom: 6rem;
+        }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .about-content h2 {
+            color: var(--accent-gold-dark);
+            margin-bottom: 1.5rem;
+            font-size: 2.5rem;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 4px;
+            box-shadow: 20px 20px 0 var(--accent-gold);
+        }
+
+        .founder-block {
+            flex-direction: row-reverse;
+        }
+
+        .founder-block .about-image img {
+            box-shadow: -20px 20px 0 var(--text-primary);
+        }
+
+        @media screen and (max-width: 900px) {
+            .about-block, .founder-block {
+                flex-direction: column;
+                gap: 3rem;
+            }
+            .about-image img {
+                box-shadow: 10px 10px 0 var(--accent-gold);
+            }
+            .founder-block .about-image img {
+                box-shadow: -10px 10px 0 var(--text-primary);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo-container">
+                <span class="logo-primary">Magic Lamp</span>
+                <span class="logo-secondary">WEDDINGS</span>
+            </a>
+            
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="portfolio.html" class="nav-link">Portfolio</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="process.html" class="nav-link">Experience</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-header fade-up">
+        <div class="container">
+            <h1>Our Story</h1>
+            <p>Crafting timeless, personalized wedding experiences through cinematic storytelling.</p>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <!-- Brand Story -->
+            <div class="about-block fade-up">
+                <div class="about-content">
+                    <h2>Magic Lamp Weddings</h2>
+                    <p>We believe that your wedding day is not just an event—it’s the beautiful collision of two separate worlds coming together. Our mission at Magic Lamp Weddings is to focus on creating personalized wedding experiences through storytelling.</p>
+                    <p>We look past the obvious to capture the subtle, emotional in-between moments. From joyous laughter to gentle tears, our cinematic visual style ensures that fifty years from now, you won't just remember what your day looked like; you'll remember exactly how it felt.</p>
+                </div>
+                <div class="about-image">
+                    <img src="473160647_946184120437407_739949574340249996_n.jpg" alt="Couple embracing">
+                </div>
+            </div>
+
+            <!-- Founder Section -->
+            <div class="about-block founder-block fade-up" style="margin-top: 8rem;">
+                <div class="about-content">
+                    <h2>Meet Fahad</h2>
+                    <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; color: var(--accent-gold-dark); margin-bottom: 1rem; margin-top: -10px;">Founder & Creative Director</p>
+                    <p>With a deep-rooted passion for capturing raw emotions, Fahad firmly believes that the best frames are unscripted.</p>
+                    <p>"A photograph or a film is essentially a time machine. My goal is to build an aesthetic legacy for my couples—a collection of cinematic memories that are elegant, emotional, and undeniably authentic. Every love story speaks its own language, and it's our privilege to translate that into moving imagery."</p>
+                </div>
+                <div class="about-image">
+                    <img src="“We walked without hurry, letting love set the pace. Between quiet smiles and intertwined hands (3).jpg" alt="Fahad, Founder of Magic Lamp Weddings">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="section" style="background-color: var(--text-primary); color: white; text-align: center;">
+        <div class="container fade-up">
+            <h2>Let’s create something beautiful</h2>
+            <p style="max-width: 600px; margin: 1rem auto 2rem; color: rgba(255,255,255,0.7);">Connect with us to start planning your perfect visual legacy.</p>
+            <a href="contact.html" class="btn btn-primary" style="background-color: var(--accent-gold); color: #111;">Say Hello</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="logo-container footer-logo">
+                    <span class="logo-primary">Magic Lamp</span>
+                    <span class="logo-secondary">WEDDINGS</span>
+                </div>
+                <p style="color: rgba(255,255,255,0.7); font-size: 0.95rem;">Personalized wedding experiences. Capturing love stories across Calicut, Kochi, and Bangalore.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="process.html">Our Process</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="footer-contact">
+                    <li><i class="fa-solid fa-phone"></i> 06238779894</li>
+                    <li><i class="fa-brands fa-whatsapp"></i> 06238779894</li>
+                    <li><i class="fa-solid fa-envelope"></i> magiclampwed@gmail.com</li>
+                    <li><i class="fa-brands fa-instagram"></i> @magiclamp.weddings</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Magic Lamp Weddings. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Actions -->
+    <div class="floating-actions">
+        <a href="tel:06238779894" class="floating-btn call-btn" aria-label="Call Us">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <a href="https://wa.me/9106238779894" class="floating-btn whatsapp-btn" target="_blank" aria-label="WhatsApp Us">
+            <i class="fa-brands fa-whatsapp" style="font-size: 32px;"></i>
+        </a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

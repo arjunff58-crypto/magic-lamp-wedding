@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Magic Lamp Weddings</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            padding: 180px 0 80px;
+            background-color: var(--bg-secondary);
+            text-align: center;
+        }
+
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: none;
+            border: 1px solid var(--text-primary);
+            padding: 0.5rem 1.5rem;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            border-radius: 30px;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--text-primary);
+            color: var(--white);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            border-radius: 4px;
+        }
+
+        .gallery-item.wide {
+            grid-column: span 2;
+            aspect-ratio: 16/9;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        @media screen and (max-width: 600px) {
+            .gallery-item.wide {
+                grid-column: span 1;
+                aspect-ratio: 3/4;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo-container">
+                <span class="logo-primary">Magic Lamp</span>
+                <span class="logo-secondary">WEDDINGS</span>
+            </a>
+            
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="portfolio.html" class="nav-link">Portfolio</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="process.html" class="nav-link">Experience</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-header fade-up">
+        <div class="container">
+            <h1>Our Portfolio</h1>
+            <p>A curated collection of unforgettable moments and cinematic visual storytelling.</p>
+        </div>
+    </div>
+
+    <!-- Gallery Section -->
+    <section class="section">
+        <div class="container fade-up">
+            <div class="filter-container">
+                <button class="filter-btn active">All Work</button>
+                <button class="filter-btn">Weddings</button>
+                <button class="filter-btn">Pre-Wedding</button>
+                <button class="filter-btn">Films</button>
+            </div>
+
+            <div class="gallery-grid">
+                <!-- Assets assigned aesthetically based on filenames -->
+                <div class="gallery-item wide">
+                    <img src="472927855_1839928573479798_1282835946993821160_n (1).jpg" alt="Wedding Portrait">
+                </div>
+                <div class="gallery-item">
+                    <img src="“Mysha — glowing with love, crowned with dreams 👑” (2).jpg" alt="Bride Portrait">
+                </div>
+                <div class="gallery-item">
+                    <img src="549529987_17897387880290606_4248436146285475060_n.jpg" alt="Cinematic Memory">
+                </div>
+                <div class="gallery-item">
+                    <img src="“We walked without hurry, letting love set the pace. Between quiet smiles and intertwined hands (1).jpg" alt="Couple Portraits">
+                </div>
+                <div class="gallery-item">
+                    <img src="“Wrapped in love, sealed with duaas ✨” (2).jpg" alt="Ceremony">
+                </div>
+                <div class="gallery-item wide">
+                    <img src="657276989_18077634635388098_4360433791161454011_n.jpg" alt="Cinematic Story">
+                </div>
+                <div class="gallery-item">
+                    <img src="548898186_17897378931290606_7559246262298961719_n.jpg" alt="Wedding Festivities">
+                </div>
+                <div class="gallery-item">
+                    <img src="“Wrapped in love, sealed with duaas ✨” (4).jpg" alt="Emotions">
+                </div>
+                <div class="gallery-item">
+                    <img src="651871469_17939389260015313_209033175371330089_n.jpg" alt="Romantic Shadows">
+                </div>
+                <div class="gallery-item wide">
+                    <img src="552623423_17898194415290606_5427468378705362413_n.jpg" alt="Couple Walking">
+                </div>
+            </div>
+            
+            <div class="center-btn" style="margin-top: 2rem;">
+                <a href="contact.html" class="btn btn-outline">Check Our Availability</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="logo-container footer-logo">
+                    <span class="logo-primary">Magic Lamp</span>
+                    <span class="logo-secondary">WEDDINGS</span>
+                </div>
+                <p style="color: rgba(255,255,255,0.7); font-size: 0.95rem;">Personalized wedding experiences. Capturing love stories across Calicut, Kochi, and Bangalore.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="process.html">Our Process</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="footer-contact">
+                    <li><i class="fa-solid fa-phone"></i> 06238779894</li>
+                    <li><i class="fa-brands fa-whatsapp"></i> 06238779894</li>
+                    <li><i class="fa-solid fa-envelope"></i> magiclampwed@gmail.com</li>
+                    <li><i class="fa-brands fa-instagram"></i> @magiclamp.weddings</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Magic Lamp Weddings. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Actions -->
+    <div class="floating-actions">
+        <a href="tel:06238779894" class="floating-btn call-btn" aria-label="Call Us">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <a href="https://wa.me/9106238779894" class="floating-btn whatsapp-btn" target="_blank" aria-label="WhatsApp Us">
+            <i class="fa-brands fa-whatsapp" style="font-size: 32px;"></i>
+        </a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

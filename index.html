@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Lamp Weddings | Luxury Wedding Photography & Videography</title>
+    <meta name="description" content="Cinematic wedding photography and films crafted to preserve your most special moments. Serving Calicut, Kochi, and Bangalore.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Home Specific Styles */
+        .hero {
+            height: 100vh;
+            min-height: 600px;
+            background-color: var(--text-primary);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.6));
+            z-index: 1;
+        }
+
+        .hero-img {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            animation: zoomBg 20s infinite alternate linear;
+        }
+
+        @keyframes zoomBg {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 5%;
+        }
+
+        .hero-content h1 {
+            margin-bottom: 1.5rem;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            color: var(--white);
+            font-size: clamp(1.1rem, 2vw, 1.25rem);
+            margin-bottom: 2.5rem;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            font-weight: 300;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Locations */
+        .locations {
+            background-color: var(--bg-secondary);
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .locations h3 {
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .locations-list {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--accent-gold-dark);
+        }
+
+        .locations-list span {
+            margin: 0 1rem;
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Portfolio Preview */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            border-radius: 4px;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            opacity: 0;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-overlay .text {
+            color: var(--white);
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+        }
+
+        .center-btn {
+            text-align: center;
+        }
+
+        /* Services Overview */
+        .services-overview {
+            background-color: var(--bg-secondary);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Setup two columns for Why Choose Us */
+        .why-choose-us {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .why-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .why-text ul {
+            margin-top: 2rem;
+        }
+
+        .why-text li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .why-text li i {
+            color: var(--accent-gold-dark);
+        }
+
+        .why-img {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+        
+        .why-img img {
+            border-radius: 4px;
+            box-shadow: -20px 20px 0 var(--bg-secondary);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background-color: var(--bg-secondary);
+            text-align: center;
+        }
+
+        .testimonial-grid {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 1rem 5% 3rem;
+            margin: 0 -5%;
+            scrollbar-width: none; /* Firefox */
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .testimonial-grid::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
+        }
+
+        .testimonial-item {
+            flex: 0 0 85%;
+            max-width: 500px;
+            scroll-snap-align: center;
+            padding: 3rem 2rem;
+            background-color: var(--white);
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        
+        .testimonial-item p {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-author {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            color: var(--accent-gold-dark);
+        }
+
+        .testimonial-type {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Final CTA */
+        .cta-section {
+            background-color: var(--text-primary);
+            color: var(--white);
+            text-align: center;
+            padding: 8rem 0;
+            position: relative;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url('549402075_17897378292290606_3407138265740468207_n.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-content h2 {
+            color: var(--white);
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0A0A0A;
+            color: var(--white);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-gold);
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-contact li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .footer-contact i {
+            margin-top: 5px;
+            color: var(--accent-gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo-container">
+                <span class="logo-primary">Magic Lamp</span>
+                <span class="logo-secondary">WEDDINGS</span>
+            </a>
+            
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="portfolio.html" class="nav-link">Portfolio</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="process.html" class="nav-link">Experience</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <img src="472927855_1839928573479798_1282835946993821160_n (1).jpg" alt="Cinematic Wedding Photography" class="hero-img">
+        <div class="hero-content fade-up">
+            <h1>Capturing Your Love Story, Beautifully.</h1>
+            <p>Cinematic wedding photography and films crafted to preserve your most special moments.</p>
+            <div class="hero-btns">
+                <a href="contact.html" class="btn btn-primary">Check Availability</a>
+                <a href="https://wa.me/9106238779894" class="btn btn-outline" style="border-color: #fff; color: #fff;">WhatsApp Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations -->
+    <div class="locations fade-up">
+        <div class="container">
+            <h3>Locations Served</h3>
+            <div class="locations-list">
+                Calicut <span>|</span> Kochi <span>|</span> Bangalore
+            </div>
+        </div>
+    </div>
+
+    <!-- Portfolio Preview -->
+    <section class="section">
+        <div class="container fade-up">
+            <div class="section-title">
+                <h2>Our Best Work</h2>
+                <p>Glimpses of love, joy, and emotional storytelling across beautiful celebrations.</p>
+            </div>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="“Mysha — glowing with love, crowned with dreams 👑” (1).jpg" alt="Wedding Portrait">
+                    <div class="portfolio-overlay">
+                        <span class="text">Couple Portraits</span>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="552623423_17898194415290606_5427468378705362413_n.jpg" alt="Wedding Memories">
+                    <div class="portfolio-overlay">
+                        <span class="text">Wedding Photography</span>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="657276989_18077634635388098_4360433791161454011_n.jpg" alt="Cinematic Stills">
+                    <div class="portfolio-overlay">
+                        <span class="text">Cinematic Stills</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="center-btn">
+                <a href="portfolio.html" class="btn btn-outline">View Full Portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Overview -->
+    <section class="section services-overview">
+        <div class="container fade-up">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>Tailored experiences to capture every emotion of your big day.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fa-solid fa-camera-retro"></i>
+                    <h3>Wedding Photography</h3>
+                    <p>Candid, emotional, and timeless images.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fa-solid fa-video"></i>
+                    <h3>Wedding Videography</h3>
+                    <p>Cinematic films telling your unique love story.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fa-regular fa-images"></i>
+                    <h3>Pre-Wedding Shoots</h3>
+                    <p>Creative concepts bringing your romance to life.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section">
+        <div class="container why-choose-us fade-up">
+            <div class="why-text">
+                <h2>Why Choose Magic Lamp Weddings</h2>
+                <p>We believe every love story is unique. Our team focuses on capturing genuine emotions, subtle details, and grandeur perfectly blended into cinematic visuals.</p>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Personalized wedding storytelling</li>
+                    <li><i class="fa-solid fa-check"></i> Cinematic visual style</li>
+                    <li><i class="fa-solid fa-check"></i> Professional & experienced team</li>
+                    <li><i class="fa-solid fa-check"></i> High-quality aesthetic editing</li>
+                    <li><i class="fa-solid fa-check"></i> Experience across multiple destination cities</li>
+                </ul>
+            </div>
+            <div class="why-img">
+                <img src="“We walked without hurry, letting love set the pace. Between quiet smiles and intertwined hands.jpg" alt="Wedding details and moments">
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials">
+        <div class="container fade-up">
+            <div class="section-title">
+                <h2>Couples in Love</h2>
+            </div>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial-item">
+                    <p>"Magic Lamp Weddings gave us more than photos; they gave us memories. Their cinematic approach literally made our wedding film feel like a movie. Highly recommended!"</p>
+                    <div class="testimonial-author">Aisha & Rahul</div>
+                    <div class="testimonial-type">Destination Wedding, Kerala</div>
+                </div>
+                <div class="testimonial-item">
+                    <p>"Fahad and the team perfectly captured the raw emotions of our big day. Every time we look at our album, we are instantly transported back to those incredible moments!"</p>
+                    <div class="testimonial-author">Sarah & Arjun</div>
+                    <div class="testimonial-type">Traditional Wedding, Bangalore</div>
+                </div>
+                <div class="testimonial-item">
+                    <p>"We wanted something unscripted and timeless. Magic Lamp delivered beyond our expectations. The pre-wedding shoot was absolutely phenomenal and so much fun."</p>
+                    <div class="testimonial-author">Meera & Karthik</div>
+                    <div class="testimonial-type">Intimate Celebration, Kochi</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="container cta-content fade-up">
+            <h2>Let’s Capture Your Special Day</h2>
+            <div class="hero-btns" style="margin-top: 2rem;">
+                <a href="contact.html" class="btn btn-primary" style="background-color: var(--accent-gold); border-color: var(--accent-gold); color: #111;">Book Your Date</a>
+                <a href="https://wa.me/9106238779894" class="btn btn-outline" style="border-color: #fff;">WhatsApp Now</a>
+                <a href="tel:06238779894" class="btn btn-outline" style="border-color: #fff;">Call Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="logo-container footer-logo">
+                    <span class="logo-primary">Magic Lamp</span>
+                    <span class="logo-secondary">WEDDINGS</span>
+                </div>
+                <p style="color: rgba(255,255,255,0.7); font-size: 0.95rem;">Personalized wedding experiences. Capturing love stories across Calicut, Kochi, and Bangalore.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="process.html">Our Process</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="footer-contact">
+                    <li><i class="fa-solid fa-phone"></i> 06238779894</li>
+                    <li><i class="fa-brands fa-whatsapp"></i> 06238779894</li>
+                    <li><i class="fa-solid fa-envelope"></i> magiclampwed@gmail.com</li>
+                    <li><i class="fa-brands fa-instagram"></i> @magiclamp.weddings</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Magic Lamp Weddings. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Actions -->
+    <div class="floating-actions">
+        <a href="tel:06238779894" class="floating-btn call-btn" aria-label="Call Us">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <a href="https://wa.me/9106238779894" class="floating-btn whatsapp-btn" target="_blank" aria-label="WhatsApp Us">
+            <i class="fa-brands fa-whatsapp" style="font-size: 32px;"></i>
+        </a>
+    </div>
+
+    <script src="script.js?v=2"></script>
+</body>
+</html>
